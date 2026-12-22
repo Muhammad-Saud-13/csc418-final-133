@@ -11,6 +11,8 @@ REG_NO=FA23-BSE-133 java -jar target/shopcalc.jar
 
 On Windows PowerShell:
 
+.
+.....
 ```powershell
 $env:REG_NO = "FA23-BSE-133"
 java -jar target/shopcalc.jar
