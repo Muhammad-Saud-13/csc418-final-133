@@ -52,6 +52,15 @@ public class App {
         }
     }
 
+        private static void score(HttpExchange ex) throws IOException {
+        try {
+            int x = Integer.parseInt(query(ex.getRequestURI().getRawQuery()).get("x"));
+            send(ex, "/score", 200, CALC.score(x) + "\n");
+        } catch (NumberFormatException e) {
+            send(ex, "/score", 400, "Error: x must be a whole number\n");
+        }
+    }
+
     /** Prometheus text format: one counter per endpoint. */
     private static void metrics(HttpExchange ex) throws IOException {
         StringBuilder sb = new StringBuilder();
